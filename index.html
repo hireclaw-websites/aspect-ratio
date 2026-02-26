@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AspectRatio - Design Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AspectRatio</h1>
+            <p class="subtitle">Calculate & convert aspect ratios</p>
+        </header>
+
+        <main>
+            <!-- Calculator Section -->
+            <section class="card calculator">
+                <h2>Calculate Ratio</h2>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="width">Width</label>
+                        <input type="number" id="width" placeholder="1920" min="1">
+                    </div>
+                    <span class="separator">×</span>
+                    <div class="input-field">
+                        <label for="height">Height</label>
+                        <input type="number" id="height" placeholder="1080" min="1">
+                    </div>
+                </div>
+                <div class="result-box">
+                    <span class="label">Aspect Ratio:</span>
+                    <span id="ratio-result" class="result">—</span>
+                    <button id="copy-ratio" class="btn-icon" title="Copy ratio">📋</button>
+                </div>
+                <div class="result-box decimal">
+                    <span class="label">Decimal:</span>
+                    <span id="decimal-result" class="result">—</span>
+                </div>
+            </section>
+
+            <!-- Common Presets -->
+            <section class="card presets">
+                <h2>Common Presets</h2>
+                <div class="preset-grid">
+                    <button class="preset-btn" data-w="16" data-h="9">
+                        <span class="ratio">16:9</span>
+                        <span class="name">Widescreen</span>
+                    </button>
+                    <button class="preset-btn" data-w="4" data-h="3">
+                        <span class="ratio">4:3</span>
+                        <span class="name">Standard</span>
+                    </button>
+                    <button class="preset-btn" data-w="21" data-h="9">
+                        <span class="ratio">21:9</span>
+                        <span class="name">Ultrawide</span>
+                    </button>
+                    <button class="preset-btn" data-w="1" data-h="1">
+                        <span class="ratio">1:1</span>
+                        <span class="name">Square</span>
+                    </button>
+                    <button class="preset-btn" data-w="9" data-h="16">
+                        <span class="ratio">9:16</span>
+                        <span class="name">Portrait</span>
+                    </button>
+                    <button class="preset-btn" data-w="3" data-h="2">
+                        <span class="ratio">3:2</span>
+                        <span class="name">Photo</span>
+                    </button>
+                    <button class="preset-btn" data-w="2.39" data-h="1">
+                        <span class="ratio">2.39:1</span>
+                        <span class="name">Cinema</span>
+                    </button>
+                    <button class="preset-btn" data-w="5" data-h="4">
+                        <span class="ratio">5:4</span>
+                        <span class="name">Large Format</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- New Dimensions Calculator -->
+            <section class="card dimensions">
+                <h2>New Dimensions</h2>
+                <p class="hint">Calculate new width/height while maintaining aspect ratio</p>
+                
+                <div class="lock-toggle">
+                    <label class="lock-label">
+                        <input type="checkbox" id="lock-ratio" checked>
+                        <span class="lock-icon">🔒</span>
+                        <span>Lock aspect ratio</span>
+                    </label>
+                </div>
+
+                <div class="dimension-inputs">
+                    <div class="input-field">
+                        <label for="new-width">Width</label>
+                        <input type="number" id="new-width" placeholder="1920" min="1">
+                    </div>
+                    <div class="input-field">
+                        <label for="new-height">Height</label>
+                        <input type="number" id="new-height" placeholder="1080" min="1">
+                    </div>
+                </div>
+
+                <div class="preview-box">
+                    <span class="label">Preview:</span>
+                    <div id="preview-rect" class="preview-rect"></div>
+                    <span id="preview-dims" class="preview-dims">— × —</span>
+                </div>
+            </section>
+
+            <!-- Resolution List -->
+            <section class="card resolutions">
+                <h2>Common Resolutions</h2>
+                <div class="resolution-list" id="resolution-list">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>AspectRatio Tool • Built for designers</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
